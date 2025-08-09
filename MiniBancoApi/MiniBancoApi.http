@@ -1,0 +1,6 @@
+@MiniBancoApi_HostAddress = http://localhost:5023
+
+GET {{MiniBancoApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

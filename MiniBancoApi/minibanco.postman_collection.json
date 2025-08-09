@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "MiniBanco API",
+    "_postman_id": "b8d13c14-1234-4f56-a7cd-abcdef123456",
+    "description": "Colección para probar MiniBanco API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear cuenta",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "demo" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Ana Pérez\",\n  \"moneda\": \"USD\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/cuentas",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["cuentas"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar cuenta",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-API-Key", "value": "demo" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/cuentas/{{cuentaId}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["cuentas", "{{cuentaId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Depositar",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "demo" },
+          { "key": "Idempotency-Key", "value": "dep-001" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"monto\": 1500,\n  \"descripcion\": \"Depósito inicial\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/cuentas/{{cuentaId}}/depositos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["cuentas", "{{cuentaId}}", "depositos"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Retirar",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "demo" },
+          { "key": "Idempotency-Key", "value": "ret-001" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"monto\": 300,\n  \"descripcion\": \"Retiro cajero\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/cuentas/{{cuentaId}}/retiros",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["cuentas", "{{cuentaId}}", "retiros"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transferencia",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "demo" },
+          { "key": "Idempotency-Key", "value": "trans-001" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origenId\": \"{{cuentaOrigenId}}\",\n  \"destinoId\": \"{{cuentaDestinoId}}\",\n  \"monto\": 200,\n  \"descripcion\": \"Transferencia a ahorros\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/transferencias",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["transferencias"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar movimientos",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-API-Key", "value": "demo" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/cuentas/{{cuentaId}}/movimientos?pagina=1&tamanio=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["cuentas", "{{cuentaId}}", "movimientos"],
+          "query": [
+            { "key": "pagina", "value": "1" },
+            { "key": "tamanio", "value": "10" }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

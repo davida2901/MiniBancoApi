@@ -1,0 +1,62 @@
+### Crear cuenta
+POST http://localhost:5000/cuentas
+X-API-Key: demo
+Content-Type: application/json
+
+{
+  "titular": "Ana Pérez",
+  "moneda": "USD"
+}
+
+###
+
+### Consultar cuenta con saldo
+GET http://localhost:5000/cuentas/{{cuentaId}}
+X-API-Key: demo
+
+###
+
+### Depositar en cuenta
+POST http://localhost:5000/cuentas/{{cuentaId}}/depositos
+X-API-Key: demo
+Idempotency-Key: dep-001
+Content-Type: application/json
+
+{
+  "monto": 1500,
+  "descripcion": "Depósito inicial"
+}
+
+###
+
+### Retirar de cuenta
+POST http://localhost:5000/cuentas/{{cuentaId}}/retiros
+X-API-Key: demo
+Idempotency-Key: ret-001
+Content-Type: application/json
+
+{
+  "monto": 300,
+  "descripcion": "Retiro cajero"
+}
+
+###
+
+### Transferencia entre cuentas
+POST http://localhost:5000/transferencias
+X-API-Key: demo
+Idempotency-Key: trans-001
+Content-Type: application/json
+
+{
+  "origenId": "{{cuentaOrigenId}}",
+  "destinoId": "{{cuentaDestinoId}}",
+  "monto": 200,
+  "descripcion": "Transferencia a ahorros"
+}
+
+###
+
+### Listar movimientos paginados
+GET http://localhost:5000/cuentas/{{cuentaId}}/movimientos?pagina=1&tamanio=10
+X-API-Key: demo
